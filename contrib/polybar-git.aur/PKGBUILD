@@ -1,6 +1,6 @@
 # Maintainer: Patrick Ziegler <p.ziegler96@gmail.com>
 _pkgname=polybar
-pkgname="${_pkgname}-git"
+pkgname="${_pkgname}-local"
 pkgver=3.7.2
 pkgrel=1
 pkgdesc="A fast and easy-to-use status bar"
@@ -15,8 +15,8 @@ optdepends=("i3-wm: i3 module support")
 makedepends=("cmake" "clang" "git" "python" "pkg-config" "python-sphinx"
              "python-packaging" "i3-wm")
 backup=("etc/polybar/config.ini")
-provides=("polybar")
-conflicts=("polybar")
+provides=("polybar" "polybar-git")
+conflicts=("polybar" "polybar-git")
 source=("${_pkgname}::git+file:///home/andrew_nt/code/polybar")
 sha256sums=("SKIP")
 
@@ -32,7 +32,7 @@ prepare() {
 build() {
   cd "${_pkgname}/build" || exit 1
   # Force cmake to use system python (to detect xcbgen)
-  cmake -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER="clang++" -DPYTHON_EXECUTABLE=/usr/bin/python3 ..
+  cmake -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER="clang++" -DPYTHON_EXECUTABLE=/usr/bin/python3 -DCMAKE_POLICY_VERSION_MINIMUM=3.5 ..
   cmake --build .
 }
 
