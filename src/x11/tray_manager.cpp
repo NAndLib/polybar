@@ -663,6 +663,15 @@ void manager::handle(const evt::property_notify& evt) {
     return;
   }
 
+  if (evt->atom == _NET_WM_NAME) {
+    auto client = find_client(evt->window);
+    // The sort key is the name, so a renamed client may need to move
+    if (client && client->update_name() && m_opts.sorted) {
+      reconfigure();
+    }
+    return;
+  }
+
   if (evt->atom != _XEMBED_INFO) {
     return;
   }

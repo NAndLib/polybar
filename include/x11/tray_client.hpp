@@ -29,6 +29,7 @@ class client : public non_copyable_mixin, public non_movable_mixin {
   ~client();
 
   string name() const;
+  bool update_name();
 
   unsigned int width() const;
   unsigned int height() const;

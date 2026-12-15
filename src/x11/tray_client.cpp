@@ -110,6 +110,24 @@ string client::name() const {
   return "client(" + m_connection.id(m_client) + ", " + m_name + ")";
 }
 
+/**
+ * Re-read the client's _NET_WM_NAME.
+ *
+ * Clients often set their name only after docking, so the name read in the
+ * constructor can be stale.
+ *
+ * @return true if the name changed
+ */
+bool client::update_name() {
+  string new_name = ewmh_util::get_wm_name(m_client);
+  if (new_name == m_name) {
+    return false;
+  }
+  m_log.trace("%s: name changed to '%s'", name(), new_name);
+  m_name = std::move(new_name);
+  return true;
+}
+
 unsigned int client::width() const {
   return m_size.w;
 }
